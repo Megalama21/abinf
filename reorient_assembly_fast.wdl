@@ -46,7 +46,7 @@ task SplitFasta {
     >>>
 
     output {
-        Array[File] contigs = glob("split/contig_*.fa)
+        Array[File] contigs = glob("split/contig_*.fa")
     }
 
     runtime {
@@ -85,7 +85,7 @@ task ReorientOne {
     >>>
 
     output {
-        File oriented = "oriented.fa
+        File oriented = "oriented.fa"
     }
 
     runtime {
