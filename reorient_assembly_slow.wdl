@@ -3,7 +3,7 @@ version 1.0
 workflow ReorientAssemblySlow {
     input {
         File assembly_fasta
-        File reference_fasta = "gs://gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta' hg38/v0/Homo_sapiens_assembly38.fasta"
+        File reference_fasta = "gs://gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta"
     }
 
     call Reorient {
@@ -44,7 +44,7 @@ task Reorient {
 
             if [ "$orient" = "minus" ]; then
                 head -n1 "$f" >> oriented.fa
-                tail -n +2 "$f" | tr -f '\n' | rev \
+                tail -n +2 "$f" | tr -d '\n' | rev \
                 | tr 'ACGTRYKMBDHVacgtrykmbdhv' 'TGCAYRMKVHDBtgcayrmkvhdb' \
                 | fold -w -60 oriented.fa
                 echo >> oriented.fa
