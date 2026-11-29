@@ -76,7 +76,7 @@ task ReorientOne {
             head -n1 ~{contig} >> oriented.fa
             tail -n +2 ~{contig} | tr -d '\n' | rev \
                 | tr 'ACGTRYKMBDHVacgtrykmbdhv' 'TGCAYRMKVHDBtgcayrmkvhdb' \
-                | fold -w -60 >> oriented.fa
+                | fold -w 60 >> oriented.fa
             echo >> oriented.fa
         else
             cp ~{contig} >> oriented.fa

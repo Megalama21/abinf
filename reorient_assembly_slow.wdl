@@ -46,7 +46,7 @@ task Reorient {
                 head -n1 "$f" >> oriented.fa
                 tail -n +2 "$f" | tr -d '\n' | rev \
                 | tr 'ACGTRYKMBDHVacgtrykmbdhv' 'TGCAYRMKVHDBtgcayrmkvhdb' \
-                | fold -w -60 >> oriented.fa
+                | fold -w 60 >> oriented.fa
                 echo >> oriented.fa
             else
                 cat "$f" >> oriented.fa
