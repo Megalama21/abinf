@@ -41,7 +41,7 @@ task SplitFasta {
         set -o xtrace
 
         mkdir split
-        awk '/^>/ { if (f != "") close (f); n++; f = sprintf("split/contig_%06d.fa", n) } f != "" { print > f }' ~{assembly}
+        awk '/^>/ { if (f != "") close(f); n++; f = sprintf("split/contig_%06d.fa", n) } f != "" { print > f }' ~{assembly}
     >>>
 
     output {
@@ -68,7 +68,7 @@ task ReorientOne {
         set -o xtrace
 
         # sum of aligned based on + strand vs - strand
-        orient = $(minimap2 -x asm20 --secondary=no -t 4 ~{ref} ~{contig} 2> /dev/null \
+        orient=$(minimap2 -x asm20 --secondary=no -t 4 ~{ref} ~{contig} 2> /dev/null \
          | awk '{ if ($5 == "+") p += $10; else m += $10 } END { if (m > p) print "minus"; else print "plus" }')
         echo "$(head -n1 ~{contig}) -> $orient"
 
@@ -76,7 +76,7 @@ task ReorientOne {
             head -n1 ~{contig} >> oriented.fa
             tail -n +2 ~{contig} | tr -d '\n' | rev \
                 | tr 'ACGTRYKMBDHVacgtrykmbdhv' 'TGCAYRMKVHDBtgcayrmkvhdb' \
-                | fold -w -60 oriented.fa
+                | fold -w -60 >> oriented.fa
             echo >> oriented.fa
         else
             cp ~{contig} >> oriented.fa
