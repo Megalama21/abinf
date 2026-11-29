@@ -55,7 +55,7 @@ task Reorient {
     >>>
 
     output {
-        File oriented = "oriented.fa
+        File oriented = "oriented.fa"
     }
 
     runtime {
