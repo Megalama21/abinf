@@ -1,12 +1,8 @@
- version: 1.2
-  workflows:
-  name: example_1
+version: 1.2
+workflows:
+  - name: reorient_assembly_slow
     subclass: WDL
-    primaryDescriptorPath:/assoc-aggregate/assoc-aggregate.wdl
-    testParameterFiles:
-      - /assoc-aggregate/assoc-aggregate-terra-allele.json
-  name: example_2
+    primaryDescriptorPath: /reorient-assembly_slow.wdl
+  - name: reorient_assembly_fast
     subclass: WDL
-    primaryDescriptorPath: /assoc-aggregate/assoc-aggregate.wdl
-    testParameterFiles:
-      - /assoc-aggregate/assoc-aggregate-terra-position.json
+    primaryDescriptorPath: /reorient-assembly_fast.wdl
