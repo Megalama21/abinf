@@ -2,7 +2,7 @@ version: 1.2
 workflows:
   - name: reorient_assembly_slow
     subclass: WDL
-    primaryDescriptorPath: /reorient_assembly_slow.wdl
+    primaryDescriptorPath: /orient_assembly_slow.wdl
   - name: reorient_assembly_fast
     subclass: WDL
-    primaryDescriptorPath: /reorient_assembly_fast.wdl
+    primaryDescriptorPath: /orient_assembly_fast.wdl
