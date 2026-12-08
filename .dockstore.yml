@@ -1,8 +1,8 @@
 version: 1.2
 workflows:
-  - name: orient_assembly_slow
+  - name: orient_assembly_slow2
     subclass: WDL
     primaryDescriptorPath: /orient_assembly_slow.wdl
-  - name: orient_assembly_fast
+  - name: orient_assembly_fast2
     subclass: WDL
     primaryDescriptorPath: /orient_assembly_fast.wdl
